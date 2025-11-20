@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Time tracking dashboard</title>
+
+  
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        background-color: black;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        margin: 0;
+      }
+
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+        color: white;
+      }
+      .attribution a {
+        color: hsl(0, 0%, 89%);
+      }
+      .container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 30px;
+        max-width: 1110px;
+        width: 90%;
+        margin: 20px 0;
+      }
+      .profile-card {
+        grid-row: 1 / span 2;
+        display: grid;
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 12px;
+        width: 100%;
+        height: 100%;
+      }
+      .profile-top {
+        background-color: hsl(246, 80%, 60%);
+        border-radius: 12px 12px 25px 25px;
+        padding: 24px;
+        color: white;
+        height: 250px;
+      }
+      .profile-image img {
+        border: 3px solid white;
+        border-radius: 50%;
+        width: 64px;
+        height: 64px;
+      }
+      .menu {
+        color: hsl(236, 100%, 87%);
+        padding: 16px 0;
+        cursor: pointer;
+        text-align: left;
+        margin-left: 24px;
+        line-height: 1.8;
+        font-size: 25px;
+      }
+      .report-small {
+        opacity: 0.7;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+      .name-large {
+        font-size: 40px;
+        font-weight: 400;
+        margin-top: 10px;
+        line-height: 1.2;
+      }
+      .profile-top-sec {
+        background-color: hsl(246, 80%, 60%);
+        border-radius: 12px 12px 25px 25px;
+        padding: 24px;
+        color: white;
+        margin-top: auto;
+        height: 30px;
+      }
+      .hours {
+        font-size: 40px;
+        font-weight: 300;
+        margin-top: 8px;
+        line-height: 1.2;
+        color: white;
+      }
+      .report-small-sec {
+        opacity: 0.7;
+        margin-top: 20px;
+        font-size: 20px;
+        color: aliceblue;
+      }
+      .activity-card {
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 15px;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        padding-top: 0;
+      }
+
+      .card-info {
+        padding: 0;
+        position: relative;
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 25px;
+        height: 100%;
+        z-index: 2;
+        padding: 20px;
+        cursor: pointer;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        background-color: transparent; /* Remove blue background */
+        padding: 0;
+      }
+      .activity-card.work {
+        background-color: hsl(15, 100%, 70%);
+      }
+      .activity-card.play {
+        background-color: hsl(195, 74%, 62%);
+      }
+      .activity-card.study {
+        background-color: hsl(348, 100%, 68%);
+      }
+      .activity-card.exercise {
+        background-color: hsl(145, 58%, 55%);
+      }
+      .activity-card.social {
+        background-color: hsl(264, 64%, 52%);
+      }
+      .activity-card.self-care {
+        background-color: hsl(43, 84%, 65%);
+      }
+
+      .current-time {
+        font-size: 40px;
+        font-weight: 300;
+        color: white;
+      }
+      .previous-time {
+        font-size: 15px;
+        font-weight: 300;
+        color: white;
+
+        padding-bottom: 20px;
+      }
+      .work-icon-large {
+        width: 160px;
+        height: 70px;
+        padding-left: 130px;
+      }
+      .card-time h2 {
+        font-size: 15px;
+        color: white;
+      }
+      /* Tablet Responsiveness */
+      @media (max-width: 1100px) {
+        .container {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: auto;
+          max-width: 600px;
+        }
+        
+        .profile-card {
+           grid-column: 1 / span 2;
+           grid-row: 1;
+           display: flex;
+           flex-direction: column;
+        }
+
+        .profile-top {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 20px;
+          padding: 30px;
+        }
+        
+        .profile-image img {
+          margin: 0;
+        }
+        
+        .menu {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        
+        .menu a {
+             margin: 0;
+        }
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 600px) {
+        body {
+          justify-content: flex-start;
+          height: auto;
+        }
+
+        .container {
+          display: flex;
+          row-gap: 25px;
+          flex-direction: column;
+          grid-template-columns: 1fr;
+          max-width: 100%;
+        }
+        
+        .profile-card {
+            grid-column: 1;
+        }
+  
+        
+        .profile-top {
+          display: flex;
+          align-items: center;
+          justify-content: center; 
+          padding: 30px;
+          height: auto;
+          border-radius: 12px 12px 0 0;
+          gap: 20px; 
+        }
+
+
+        .profile-image img {
+          margin: 0;
+          width: 70px;
+          height: 70px;
+          border: 3px solid white;
+        }
+        
+        .profile-text-container {
+            text-align: left;
+        }
+
+        .name-large {
+          font-size: 24px;
+          margin-top: 5px;
+        }
+        
+        .report-small {
+            margin-top: 0;
+        }
+
+        .menu {
+          display: flex;
+          justify-content: space-between;
+          padding: 25px 30px;
+          border-radius: 0 0 12px 12px;
+          background-color: hsl(235, 46%, 20%);
+        }
+
+        .menu a {
+          margin: 0;
+          font-size: 18px;
+          cursor: pointer;
+        }
+
+        .activity-card {
+          min-height: 130px; /* Reduce height slightly */
+          padding-top: 32px; /* Smaller header strip */
+          border-radius: 15px; /* Ensure parent has radius */
+        }
+        
+        .card-info {
+            padding: 20px;
+            border-radius: 15px; /* Match parent radius to prevent gaps */
+            height: auto; /* Let it grow with content */
+            min-height: calc(100% - 32px); /* Fill remaining space */
+        }
+        
+        .card-header {
+            margin-bottom: 5px;
+        }
+
+        .card-time {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 0;
+        }
+
+        .current-time {
+          font-size: 28px; /* Slightly smaller to prevent crowding */
+        }
+
+        .previous-time {
+            padding-bottom: 0;
+            margin: 0;
+            font-size: 14px;
+            text-align: right;
+            max-width: 120px; /* Ensure it doesn't get too wide */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="profile-image">
+            <img src="./images/image-jeremy.png" alt="profile image" />
+          </div>
+          <div class="profile-text-container">
+            <div class="report-small">Report for</div>
+            <div class="name-large">Jeremy<br />Robson</div>
+          </div>
+        </div>
+
+        <div class="menu">
+          <a id="daily-btn" onClick="updateDashboard('daily')">Daily<br/></a>
+            <a id="weekly-btn" onClick="updateDashboard('weekly')">Weekly<br /></a>
+            <a id="monthly-btn" onClick="updateDashboard('monthly')">Monthly<br/></a>
+    
+          </a>
+        </div>
+      </div>
+
+      <!-- Work -->
+      <div class="activity-card work">
+        <img
+          src="./images/icon-work.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Work</h2>
+
+            <div class="current-time" id="work-current">32hrs</div>
+            <div class="previous-time" id="work-prev">Last Week - 36hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play -->
+      <div class="activity-card play">
+        <img
+          src="/images/icon-play.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Play</h2>
+            <div class="current-time" id="play-current">10hrs</div>
+            <div class="previous-time" id="play-prev">Last Week - 8hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study -->
+      <div class="activity-card study">
+        <img
+          src="./images/icon-study.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Study</h2>
+            <div class="current-time" id="study-current">4hrs</div>
+            <div class="previous-time" id="study-prev">Last Week - 7hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise -->
+      <div class="activity-card exercise">
+        <img
+          src="./images/icon-exercise.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Exercise</h2>
+            <div class="current-time" id="exercise-current">4hrs</div>
+            <div class="previous-time" id="exercise-prev">Last Week - 5hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="activity-card social">
+        <img
+          src="./images/icon-social.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Social</h2>
+            <div class="current-time" id="social-current">5hrs</div>
+            <div class="previous-time" id="social-prev">Last Week - 10hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Care -->
+      <div class="activity-card self-care">
+        <img
+          src="./images/icon-self-care.svg"
+          alt="options"
+          class="dots work-icon-large"
+        />
+        <div class="card-info">
+          <div class="card-header"></div>
+          <div class="card-time">
+            <h2>Self Care</h2>
+            <div class="current-time" id="self-care-current">2hrs</div>
+            <div class="previous-time" id="self-care-prev">Last Week - 2hrs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Arham Awan</a>.
+    </div>
+    <!-- Code injected by live-server -->
+    <script>
+      // <![CDATA[  <-- For SVG support
+      if ("WebSocket" in window) {
+        (function () {
+          function refreshCSS() {
+            var sheets = [].slice.call(document.getElementsByTagName("link"));
+            var head = document.getElementsByTagName("head")[0];
+            for (var i = 0; i < sheets.length; ++i) {
+              var elem = sheets[i];
+              var parent = elem.parentElement || head;
+              parent.removeChild(elem);
+              var rel = elem.rel;
+              if (
+                (elem.href && typeof rel != "string") ||
+                rel.length == 0 ||
+                rel.toLowerCase() == "stylesheet"
+              ) {
+                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, "");
+                elem.href =
+                  url +
+                  (url.indexOf("?") >= 0 ? "&" : "?") +
+                  "_cacheOverride=" +
+                  new Date().valueOf();
+              }
+              parent.appendChild(elem);
+            }
+          }
+          var protocol =
+            window.location.protocol === "http:" ? "ws://" : "wss://";
+          var address =
+            protocol + window.location.host + window.location.pathname + "/ws";
+          var socket = new WebSocket(address);
+          socket.onmessage = function (msg) {
+            if (msg.data == "reload") window.location.reload();
+            else if (msg.data == "refreshcss") refreshCSS();
+          };
+          if (
+            sessionStorage &&
+            !sessionStorage.getItem("IsThisFirstTime_Log_From_LiveServer")
+          ) {
+            console.log("Live reload enabled.");
+            sessionStorage.setItem("IsThisFirstTime_Log_From_LiveServer", true);
+          }
+        })();
+      } else {
+        console.error(
+          "Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading."
+        );
+      }
+      
+      const data = [
+        {
+          "title": "Work",
+          "timeframes": {
+            "daily": {
+              "current": 5,
+              "previous": 7
+            },
+            "weekly": {
+              "current": 32,
+              "previous": 36
+            },
+            "monthly": {
+              "current": 103,
+              "previous": 128
+            }
+          }
+        },
+        {
+          "title": "Play",
+          "timeframes": {
+            "daily": {
+              "current": 1,
+              "previous": 2
+            },
+            "weekly": {
+              "current": 10,
+              "previous": 8
+            },
+            "monthly": {
+              "current": 23,
+              "previous": 29
+            }
+          }
+        },
+        {
+          "title": "Study",
+          "timeframes": {
+            "daily": {
+              "current": 0,
+              "previous": 1
+            },
+            "weekly": {
+              "current": 4,
+              "previous": 7
+            },
+            "monthly": {
+              "current": 13,
+              "previous": 19
+            }
+          }
+        },
+        {
+          "title": "Exercise",
+          "timeframes": {
+            "daily": {
+              "current": 1,
+              "previous": 1
+            },
+            "weekly": {
+              "current": 4,
+              "previous": 5
+            },
+            "monthly": {
+              "current": 11,
+              "previous": 18
+            }
+          }
+        },
+        {
+          "title": "Social",
+          "timeframes": {
+            "daily": {
+              "current": 1,
+              "previous": 3
+            },
+            "weekly": {
+              "current": 5,
+              "previous": 10
+            },
+            "monthly": {
+              "current": 21,
+              "previous": 23
+            }
+          }
+        },
+        {
+          "title": "Self Care",
+          "timeframes": {
+            "daily": {
+              "current": 0,
+              "previous": 1
+            },
+            "weekly": {
+              "current": 2,
+              "previous": 2
+            },
+            "monthly": {
+              "current": 7,
+              "previous": 11
+            }
+          }
+        }
+      ];
+      
+      function updateDashboard(timeframe) {
+        let prevtext = "";
+        if(timeframe === "daily") prevtext = "Yesterday";
+        if (timeframe === "weekly") prevtext = "Last Week";
+        if (timeframe === "monthly") prevtext = "Last Month";
+
+        data.forEach(activity => {
+          const idName=activity.title.toLowerCase().replace(" ", "-");
+          const currentEL=document.getElementById(`${idName}-current`);
+          const prevEL=document.getElementById(`${idName}-prev`);
+
+          if(currentEL && prevEL) {
+            currentEL.textContent = `${activity.timeframes[timeframe].current}hrs`;
+            prevEL.textContent = `${prevtext} - ${activity.timeframes[timeframe].previous}hrs`;
+          }
+        });
+      }
+      // Simple active indicator for menu
+      const menuLinks = document.querySelectorAll('.menu a');
+
+      function setActive(btn) {
+        menuLinks.forEach(link => link.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      menuLinks.forEach(btn => {
+        btn.addEventListener('click', function() {
+          setActive(this);
+        });
+      });
+
+      // Default active: Weekly
+      window.addEventListener('DOMContentLoaded', () => {
+        const weeklyBtn = document.getElementById('weekly-btn');
+        if (weeklyBtn) setActive(weeklyBtn);
+      });
+
+      // Add a simple style for active class
+      const style = document.createElement('style');
+      style.innerHTML = `.menu a.active { color: #fff; }`;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
